@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Market Insights - LuxeEstates{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center" data-aos="fade-up">
+                <h1 class="display-4 fw-bold">Market Insights</h1>
+                <p class="lead">Explore property trends, price signals, and active market areas.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4" data-aos="fade-up">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-chart-line fa-2x text-success me-3"></i>
+                            <h2 class="h4 mb-0">Price Trends</h2>
+                        </div>
+                        <p class="text-muted mb-0">AI-powered market trend data will appear here once the optional AI packages are installed and trained.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-map-marked-alt fa-2x text-success me-3"></i>
+                            <h2 class="h4 mb-0">Hot Zones</h2>
+                        </div>
+                        <p class="text-muted mb-0">Track cities and neighborhoods with strong listing activity and demand signals.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-home fa-2x text-success me-3"></i>
+                            <h2 class="h4 mb-0">Listings</h2>
+                        </div>
+                        <p class="text-muted mb-0">Use the property catalog to compare current available homes, villas, apartments, and offices.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-5" data-aos="fade-up">
+            <a href="{{ url_for('properties') }}" class="btn btn-success btn-lg">
+                Browse Properties <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

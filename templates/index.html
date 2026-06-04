@@ -1,0 +1,333 @@
+{% extends 'base.html' %}
+
+{% block title %}LuxeEstates - Find Your Dream Home{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="hero-content" data-aos="fade-up">
+            <h1 class="hero-title">
+                Find Your Dream Home
+                <span>With LuxeEstates</span>
+            </h1>
+            <p class="lead mb-4">Discover luxury properties in the most sought-after locations</p>
+            
+            <!-- Search Form -->
+            <form action="{{ url_for('properties') }}" method="GET" class="search-box">
+                <div class="row g-2 align-items-center">
+                    <div class="col-md-4">
+                        <select name="type" class="form-select">
+                            <option value="">Property Type</option>
+                            <option value="apartment">Apartment</option>
+                            <option value="house">House</option>
+                            <option value="villa">Villa</option>
+                            <option value="office">Office</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select name="sale_type" class="form-select">
+                            <option value="">Purpose</option>
+                            <option value="sale">For Sale</option>
+                            <option value="rent">For Rent</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" name="city" class="form-control" placeholder="City">
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="search-btn w-100">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Properties -->
+<section class="py-5" style="background: #f8f9fa;">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Featured Properties</h2>
+            <p>Hand-picked properties that we believe you'll love</p>
+        </div>
+        
+        <div class="row">
+            {% for property in featured_properties %}
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="{{ loop.index * 100 }}">
+                <div class="property-card">
+                    <div class="property-image">
+                        <img src="{{ url_for('static', filename='uploads/properties/' + (property.main_image or 'default.jpg')) }}" 
+                             alt="{{ property.title }}">
+                        <span class="property-badge">Featured</span>
+                        <span class="property-type">{{ property.sale_type|upper }}</span>
+                    </div>
+                    <div class="property-content">
+                        <h3 class="property-title">{{ property.title[:40] }}...</h3>
+                        <p class="property-location">
+                            <i class="fas fa-map-marker-alt"></i> {{ property.location }}
+                        </p>
+                        <div class="property-features">
+                            <div class="property-feature">
+                                <i class="fas fa-bed"></i>
+                                <span>{{ property.bedrooms }} Beds</span>
+                            </div>
+                            <div class="property-feature">
+                                <i class="fas fa-bath"></i>
+                                <span>{{ property.bathrooms }} Baths</span>
+                            </div>
+                            <div class="property-feature">
+                                <i class="fas fa-vector-square"></i>
+                                <span>{{ property.area_size }} sqft</span>
+                            </div>
+                        </div>
+                        <div class="property-price">
+                            ${{ "{:,.0f}".format(property.price) }}
+                            {% if property.sale_type == 'rent' %}
+                                <small>/month</small>
+                            {% endif %}
+                        </div>
+                        <div class="property-footer">
+                            <div class="property-agent">
+                                <img src="https://ui-avatars.com/api/?name={{ property.owner.username }}&background=2ecc71&color=fff&bold=true" 
+                                     alt="{{ property.owner.username }}">
+                                <span>{{ property.owner.username }}</span>
+                            </div>
+                            <a href="{{ url_for('property_detail', id=property.id) }}" class="btn btn-custom btn-sm">
+                                View Details <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-5" data-aos="fade-up">
+            <a href="{{ url_for('properties') }}" class="btn btn-custom text-white" style="background: linear-gradient(135deg, var(--primary), var(--secondary));">
+                View All Properties <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="py-5">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Why Choose Us</h2>
+            <p>Experience the difference with our premium services</p>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="stat-card text-center">
+                    <div class="icon mx-auto">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h4 class="stat-number">500+</h4>
+                    <p class="stat-label">Properties Sold</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="stat-card text-center">
+                    <div class="icon mx-auto">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4 class="stat-number">1000+</h4>
+                    <p class="stat-label">Happy Clients</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="stat-card text-center">
+                    <div class="icon mx-auto">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h4 class="stat-number">15+</h4>
+                    <p class="stat-label">Years Experience</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="400">
+                <div class="stat-card text-center">
+                    <div class="icon mx-auto">
+                        <i class="fas fa-city"></i>
+                    </div>
+                    <h4 class="stat-number">25+</h4>
+                    <p class="stat-label">Cities Covered</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Recent Properties -->
+<section class="py-5" style="background: #f8f9fa;">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Recently Added</h2>
+            <p>Check out our newest listings</p>
+        </div>
+        
+        <div class="row">
+            {% for property in recent_properties[:6] %}
+            <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="{{ loop.index * 100 }}">
+                <div class="property-card">
+                    <div class="property-image">
+                        <img src="{{ url_for('static', filename='uploads/properties/' + (property.main_image or 'default.jpg')) }}" 
+                             alt="{{ property.title }}">
+                        <span class="property-type">{{ property.sale_type|upper }}</span>
+                    </div>
+                    <div class="property-content">
+                        <h3 class="property-title">{{ property.title[:35] }}...</h3>
+                        <p class="property-location">
+                            <i class="fas fa-map-marker-alt"></i> {{ property.location }}
+                        </p>
+                        <div class="property-features">
+                            <div class="property-feature">
+                                <i class="fas fa-bed"></i>
+                                <span>{{ property.bedrooms }}</span>
+                            </div>
+                            <div class="property-feature">
+                                <i class="fas fa-bath"></i>
+                                <span>{{ property.bathrooms }}</span>
+                            </div>
+                            <div class="property-feature">
+                                <i class="fas fa-vector-square"></i>
+                                <span>{{ property.area_size }} sqft</span>
+                            </div>
+                        </div>
+                        <div class="property-price">
+                            ${{ "{:,.0f}".format(property.price) }}
+                        </div>
+                        <a href="{{ url_for('property_detail', id=property.id) }}" class="btn btn-custom w-100">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                <div class="stat-item" data-aos="fade-up">
+                    <div class="stat-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div class="stat-number count-num" data-target="5000">5000+</div>
+                    <div class="stat-label">Properties Listed</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-number count-num" data-target="2500">2500+</div>
+                    <div class="stat-label">Happy Customers</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div class="stat-number count-num" data-target="150">150+</div>
+                    <div class="stat-label">Partner Agents</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-icon">
+                        <i class="fas fa-city"></i>
+                    </div>
+                    <div class="stat-number count-num" data-target="25">25+</div>
+                    <div class="stat-label">Cities</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="py-5">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">
+            <h2>What Our Clients Say</h2>
+            <p>Don't just take our word for it</p>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="testimonial-card">
+                    <img src="https://ui-avatars.com/api/?name=John+Smith&background=2ecc71&color=fff&bold=true" alt="Client">
+                    <div class="quote">
+                        "Excellent service! They helped me find my dream home in record time. Highly recommended!"
+                    </div>
+                    <h5>John Smith</h5>
+                    <p>Home Buyer</p>
+                    <div class="text-warning">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="testimonial-card">
+                    <img src="https://ui-avatars.com/api/?name=Sarah+Johnson&background=2ecc71&color=fff&bold=true" alt="Client">
+                    <div class="quote">
+                        "Professional agents and great properties. The whole process was smooth and stress-free."
+                    </div>
+                    <h5>Sarah Johnson</h5>
+                    <p>Property Investor</p>
+                    <div class="text-warning">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="testimonial-card">
+                    <img src="https://ui-avatars.com/api/?name=Michael+Brown&background=2ecc71&color=fff&bold=true" alt="Client">
+                    <div class="quote">
+                        "Best real estate platform! Found exactly what I was looking for at the best price."
+                    </div>
+                    <h5>Michael Brown</h5>
+                    <p>First-time Buyer</p>
+                    <div class="text-warning">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5" style="background: linear-gradient(135deg, var(--primary), var(--secondary));">
+    <div class="container text-center text-white">
+        <h2 class="display-4 mb-4" data-aos="fade-up">Ready to Find Your Dream Home?</h2>
+        <p class="lead mb-4" data-aos="fade-up" data-aos-delay="100">Let us help you find the perfect property</p>
+        <a href="{{ url_for('contact') }}" class="btn btn-light btn-custom" data-aos="fade-up" data-aos-delay="200">
+            Contact Us Now <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+</section>
+{% endblock %}

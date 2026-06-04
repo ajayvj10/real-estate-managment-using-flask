@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}EMI Calculator{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">EMI Calculator</h4>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label for="amount" class="form-label">Loan Amount ($)</label>
+                            <input type="number" class="form-control" id="amount" name="amount" step="1000" min="0" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="rate" class="form-label">Interest Rate (% per annum)</label>
+                            <input type="number" class="form-control" id="rate" name="rate" step="0.1" min="0" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="years" class="form-label">Loan Tenure (Years)</label>
+                            <input type="number" class="form-control" id="years" name="years" step="1" min="1" max="30" required>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">Calculate EMI</button>
+                    </form>
+                    
+                    {% if result %}
+                    <hr>
+                    <div class="mt-4">
+                        <h5>Calculation Result</h5>
+                        <table class="table table-bordered">
+                            <tr>
+                                <th>Loan Amount:</th>
+                                <td>${{ "%.2f"|format(result.amount) }}</td>
+                            </tr>
+                            <tr>
+                                <th>Interest Rate:</th>
+                                <td>{{ result.rate }}%</td>
+                            </tr>
+                            <tr>
+                                <th>Loan Tenure:</th>
+                                <td>{{ result.years }} years ({{ result.months }} months)</td>
+                            </tr>
+                            <tr class="table-success">
+                                <th>Monthly EMI:</th>
+                                <td><strong>${{ "%.2f"|format(result.emi) }}</strong></td>
+                            </tr>
+                            <tr>
+                                <th>Total Payment:</th>
+                                <td>${{ "%.2f"|format(result.total_payment) }}</td>
+                            </tr>
+                            <tr>
+                                <th>Total Interest:</th>
+                                <td>${{ "%.2f"|format(result.total_interest) }}</td>
+                            </tr>
+                        </table>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,356 @@
+{% extends 'base.html' %}
+
+{% block title %}Market Insights - LuxeEstates{% endblock %}
+
+{% block extra_css %}
+<style>
+    .insight-card {
+        background: white;
+        border-radius: 20px;
+        padding: 25px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        height: 100%;
+        transition: all 0.3s ease;
+    }
+    
+    .insight-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(46,204,113,0.2);
+    }
+    
+    .trend-up {
+        color: #28a745;
+        animation: pulseUp 2s infinite;
+    }
+    
+    .trend-down {
+        color: #dc3545;
+        animation: pulseDown 2s infinite;
+    }
+    
+    @keyframes pulseUp {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+    
+    @keyframes pulseDown {
+        0% { transform: scale(1); }
+        50% { transform: scale(0.95); }
+        100% { transform: scale(1); }
+    }
+    
+    .hot-zone-badge {
+        background: linear-gradient(135deg, #ff6b6b, #ee5253);
+        color: white;
+        padding: 5px 15px;
+        border-radius: 25px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+    
+    .market-chart {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 15px;
+        padding: 30px;
+        color: white;
+    }
+    
+    .stat-box {
+        background: rgba(255,255,255,0.1);
+        border-radius: 10px;
+        padding: 20px;
+        text-align: center;
+    }
+    
+    .stat-box h3 {
+        font-size: 36px;
+        font-weight: bold;
+        margin: 10px 0;
+    }
+    
+    .prediction-card {
+        border-left: 4px solid;
+        transition: all 0.3s ease;
+    }
+    
+    .prediction-hot { border-color: #ff6b6b; }
+    .prediction-rising { border-color: #ffd93d; }
+    .prediction-stable { border-color: #6c5ce7; }
+    .prediction-cooling { border-color: #3498db; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row mb-5">
+        <div class="col-12 text-center" data-aos="fade-up">
+            <h1 class="display-4 fw-bold">Market Insights</h1>
+            <p class="lead">AI-powered real estate market analysis and predictions</p>
+        </div>
+    </div>
+    
+    <!-- Market Overview -->
+    <div class="row mb-4" id="marketOverview">
+        <div class="col-12">
+            <div class="market-chart" data-aos="fade-up">
+                <h3 class="mb-4"><i class="fas fa-chart-line me-2"></i>Market Overview</h3>
+                <div class="row">
+                    <div class="col-md-3 col-6 mb-3">
+                        <div class="stat-box">
+                            <i class="fas fa-building fa-2x mb-2"></i>
+                            <div class="stat-value" id="totalListings">-</div>
+                            <div class="stat-label">Total Listings</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6 mb-3">
+                        <div class="stat-box">
+                            <i class="fas fa-dollar-sign fa-2x mb-2"></i>
+                            <div class="stat-value" id="avgPrice">-</div>
+                            <div class="stat-label">Avg. Price</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6 mb-3">
+                        <div class="stat-box">
+                            <i class="fas fa-chart-pie fa-2x mb-2"></i>
+                            <div class="stat-value" id="marketHealth">-</div>
+                            <div class="stat-label">Market Health</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6 mb-3">
+                        <div class="stat-box">
+                            <i class="fas fa-fire fa-2x mb-2"></i>
+                            <div class="stat-value" id="hotZones">-</div>
+                            <div class="stat-label">Hot Zones</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Price Trends -->
+    <div class="row mb-4">
+        <div class="col-md-6" data-aos="fade-right">
+            <div class="insight-card">
+                <h4 class="mb-3"><i class="fas fa-dollar-sign text-success me-2"></i>Average Price by City</h4>
+                <div id="priceByCity" class="mt-3">
+                    <div class="text-center py-4">
+                        <div class="spinner-border text-success"></div>
+                        <p class="mt-2">Loading price data...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6" data-aos="fade-left">
+            <div class="insight-card">
+                <h4 class="mb-3"><i class="fas fa-home text-success me-2"></i>Average Price by Property Type</h4>
+                <div id="priceByType" class="mt-3">
+                    <div class="text-center py-4">
+                        <div class="spinner-border text-success"></div>
+                        <p class="mt-2">Loading type data...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Hot Zones -->
+    <div class="row mb-4">
+        <div class="col-12" data-aos="fade-up">
+            <div class="insight-card">
+                <h4 class="mb-3"><i class="fas fa-fire text-danger me-2"></i>🔥 AI-Predicted Hot Zones</h4>
+                <p class="text-muted mb-4">These areas are showing strong growth potential based on market analysis</p>
+                <div id="hotZonesList" class="row">
+                    <div class="col-12 text-center py-4">
+                        <div class="spinner-border text-danger"></div>
+                        <p class="mt-2">Analyzing market trends...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Price per Sqft Trends -->
+    <div class="row">
+        <div class="col-12" data-aos="fade-up">
+            <div class="insight-card">
+                <h4 class="mb-3"><i class="fas fa-vector-square text-success me-2"></i>Price per Square Foot by City</h4>
+                <div id="pricePerSqft" class="row">
+                    <div class="col-12 text-center py-4">
+                        <div class="spinner-border text-success"></div>
+                        <p class="mt-2">Calculating metrics...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function loadMarketData() {
+    fetch('/api/ai/market-trends')
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            updateMarketOverview(data.trends);
+            updatePriceByCity(data.trends);
+            updatePriceByType(data.trends);
+            updateHotZones(data.hot_zones);
+            updatePricePerSqft(data.trends);
+        }
+    });
+}
+
+function updateMarketOverview(trends) {
+    if (!trends) return;
+    
+    document.getElementById('totalListings').textContent = trends.total_listings || '-';
+    
+    if (trends.avg_price_by_city) {
+        const cities = Object.keys(trends.avg_price_by_city);
+        if (cities.length > 0) {
+            const avgPrice = Object.values(trends.avg_price_by_city).reduce((a, b) => a + b, 0) / cities.length;
+            document.getElementById('avgPrice').textContent = '$' + Math.round(avgPrice).toLocaleString();
+        }
+    }
+    
+    if (trends.market_health) {
+        const cities = Object.keys(trends.market_health);
+        if (cities.length > 0) {
+            const avgHealth = Object.values(trends.market_health).reduce((a, b) => a + b.score, 0) / cities.length;
+            document.getElementById('marketHealth').textContent = Math.round(avgHealth) + '%';
+        }
+    }
+    
+    document.getElementById('hotZones').textContent = Object.keys(trends.market_health || {}).length || '-';
+}
+
+function updatePriceByCity(trends) {
+    const container = document.getElementById('priceByCity');
+    if (!trends || !trends.avg_price_by_city) {
+        container.innerHTML = '<p class="text-muted">No data available</p>';
+        return;
+    }
+    
+    let html = '<div class="list-group">';
+    const cities = Object.entries(trends.avg_price_by_city)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 8);
+    
+    cities.forEach(([city, price]) => {
+        html += `
+            <div class="list-group-item d-flex justify-content-between align-items-center">
+                <span><i class="fas fa-city text-success me-2"></i>${city}</span>
+                <span class="fw-bold">$${Math.round(price).toLocaleString()}</span>
+            </div>
+        `;
+    });
+    html += '</div>';
+    
+    container.innerHTML = html;
+}
+
+function updatePriceByType(trends) {
+    const container = document.getElementById('priceByType');
+    if (!trends || !trends.avg_price_by_type) {
+        container.innerHTML = '<p class="text-muted">No data available</p>';
+        return;
+    }
+    
+    let html = '<div class="list-group">';
+    const types = Object.entries(trends.avg_price_by_type)
+        .sort((a, b) => b[1] - a[1]);
+    
+    types.forEach(([type, price]) => {
+        html += `
+            <div class="list-group-item d-flex justify-content-between align-items-center">
+                <span class="text-capitalize"><i class="fas fa-home text-success me-2"></i>${type}</span>
+                <span class="fw-bold">$${Math.round(price).toLocaleString()}</span>
+            </div>
+        `;
+    });
+    html += '</div>';
+    
+    container.innerHTML = html;
+}
+
+function updateHotZones(hotZones) {
+    const container = document.getElementById('hotZonesList');
+    if (!hotZones || hotZones.length === 0) {
+        container.innerHTML = '<div class="col-12"><p class="text-muted text-center">No hot zones identified yet</p></div>';
+        return;
+    }
+    
+    let html = '';
+    hotZones.forEach((zone, index) => {
+        let predictionClass = 'prediction-stable';
+        if (zone.prediction.includes('Hot')) predictionClass = 'prediction-hot';
+        else if (zone.prediction.includes('Rising')) predictionClass = 'prediction-rising';
+        else if (zone.prediction.includes('Cooling')) predictionClass = 'prediction-cooling';
+        
+        html += `
+            <div class="col-md-6 mb-3">
+                <div class="insight-card prediction-card ${predictionClass}">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h5 class="mb-0">${zone.city}</h5>
+                        <span class="hot-zone-badge">${zone.prediction}</span>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-4 text-center">
+                            <div class="text-success fw-bold">${zone.growth_rate}%</div>
+                            <small class="text-muted">Growth</small>
+                        </div>
+                        <div class="col-4 text-center">
+                            <div class="text-primary fw-bold">${zone.demand}/mo</div>
+                            <small class="text-muted">Demand</small>
+                        </div>
+                        <div class="col-4 text-center">
+                            <div class="text-info fw-bold">${zone.confidence}%</div>
+                            <small class="text-muted">Confidence</small>
+                        </div>
+                    </div>
+                    <div class="mt-2 text-center">
+                        <small class="text-muted">Avg Price: $${Math.round(zone.avg_price).toLocaleString()}</small>
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+    
+    container.innerHTML = html;
+}
+
+function updatePricePerSqft(trends) {
+    const container = document.getElementById('pricePerSqft');
+    if (!trends || !trends.avg_price_per_sqft) {
+        container.innerHTML = '<div class="col-12"><p class="text-muted">No data available</p></div>';
+        return;
+    }
+    
+    let html = '';
+    const cities = Object.entries(trends.avg_price_per_sqft)
+        .sort((a, b) => b[1] - a[1]);
+    
+    cities.forEach(([city, price]) => {
+        html += `
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h6 class="card-title">${city}</h6>
+                        <h4 class="text-success">$${Math.round(price)}</h4>
+                        <small class="text-muted">per sq.ft</small>
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+    
+    container.innerHTML = html;
+}
+
+// Load data on page load
+document.addEventListener('DOMContentLoaded', loadMarketData);
+</script>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}My Properties{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>My Properties</h2>
+        <a href="{{ url_for('add_property') }}" class="btn btn-success">
+            <i class="fas fa-plus"></i> Add New Property
+        </a>
+    </div>
+    
+    {% if properties %}
+    <div class="row">
+        {% for property in properties %}
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card property-card">
+                <img src="{{ url_for('static', filename='uploads/properties/' + (property.main_image or 'default.jpg')) }}" 
+                     class="card-img-top" alt="{{ property.title }}" style="height: 200px; object-fit: cover;">
+                <div class="card-body">
+                    <h5 class="card-title">{{ property.title }}</h5>
+                    <p class="card-text text-muted">
+                        <i class="fas fa-map-marker-alt"></i> {{ property.location }}
+                    </p>
+                    <p class="card-text">
+                        <span class="badge badge-success">{{ property.sale_type|upper }}</span>
+                        <span class="badge bg-secondary">{{ property.bhk }}</span>
+                        {% if property.is_featured %}
+                            <span class="badge bg-warning">Featured</span>
+                        {% endif %}
+                        <span class="badge {% if property.status == 'available' %}bg-success{% else %}bg-secondary{% endif %}">
+                            {{ property.status }}
+                        </span>
+                    </p>
+                    <p class="card-text">
+                        <strong class="text-success">${{ property.price }}</strong>
+                    </p>
+                    <div class="btn-group w-100">
+                        <a href="{{ url_for('property_detail', id=property.id) }}" class="btn btn-sm btn-info">
+                            <i class="fas fa-eye"></i> View
+                        </a>
+                        <a href="{{ url_for('edit_property', id=property.id) }}" class="btn btn-sm btn-warning">
+                            <i class="fas fa-edit"></i> Edit
+                        </a>
+                        <a href="{{ url_for('delete_property', id=property.id) }}" 
+                           class="btn btn-sm btn-danger"
+                           onclick="return confirm('Are you sure you want to delete this property?')">
+                            <i class="fas fa-trash"></i> Delete
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <i class="fas fa-home fa-4x text-muted mb-3"></i>
+        <h4 class="text-muted">No properties added yet</h4>
+        <p>Click the button above to add your first property</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

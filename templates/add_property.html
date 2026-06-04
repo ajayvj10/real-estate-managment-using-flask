@@ -1,0 +1,307 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Property - LuxeEstates{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow" data-aos="fade-up">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0"><i class="fas fa-plus-circle me-2"></i>Add New Property</h4>
+                </div>
+                <div class="card-body">
+                    <form method="POST" enctype="multipart/form-data" id="propertyForm">
+                        <!-- Basic Information -->
+                        <h5 class="text-success mb-3">Basic Information</h5>
+                        <div class="row mb-4">
+                            <div class="col-md-12 mb-3">
+                                <label for="title" class="form-label">Property Title <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="title" name="title" required 
+                                       placeholder="e.g., Luxurious 3 BHK Apartment in Downtown">
+                            </div>
+                            
+                            <div class="col-md-12 mb-3">
+                                <label for="description" class="form-label">Description <span class="text-danger">*</span></label>
+                                <textarea class="form-control" id="description" name="description" rows="4" required 
+                                          placeholder="Describe your property in detail..."></textarea>
+                            </div>
+                        </div>
+                        
+                        <!-- Property Details -->
+                        <h5 class="text-success mb-3">Property Details</h5>
+                        <div class="row mb-4">
+                            <div class="col-md-4 mb-3">
+                                <label for="property_type" class="form-label">Property Type <span class="text-danger">*</span></label>
+                                <select class="form-select" id="property_type" name="property_type" required>
+                                    <option value="">Select Type</option>
+                                    <option value="apartment">Apartment</option>
+                                    <option value="flat">Flat</option>
+                                    <option value="house">House</option>
+                                    <option value="villa">Villa</option>
+                                    <option value="office">Office</option>
+                                    <option value="building">Building</option>
+                                    <option value="commercial">Commercial</option>
+                                    <option value="land">Land</option>
+                                </select>
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <label for="bhk" class="form-label">BHK <span class="text-danger">*</span></label>
+                                <select class="form-select" id="bhk" name="bhk" required>
+                                    <option value="">Select BHK</option>
+                                    <option value="1 BHK">1 BHK</option>
+                                    <option value="2 BHK">2 BHK</option>
+                                    <option value="3 BHK">3 BHK</option>
+                                    <option value="4 BHK">4 BHK</option>
+                                    <option value="5 BHK">5 BHK</option>
+                                    <option value="2.5 BHK">2.5 BHK</option>
+                                    <option value="3.5 BHK">3.5 BHK</option>
+                                    <option value="4.5 BHK">4.5 BHK</option>
+                                    <option value="1,2 BHK">1,2 BHK</option>
+                                    <option value="2,3 BHK">2,3 BHK</option>
+                                    <option value="3,4 BHK">3,4 BHK</option>
+                                </select>
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <label for="sale_type" class="form-label">Sale Type <span class="text-danger">*</span></label>
+                                <select class="form-select" id="sale_type" name="sale_type" required>
+                                    <option value="">Select Type</option>
+                                    <option value="sale">For Sale</option>
+                                    <option value="rent">For Rent</option>
+                                    <option value="lease">For Lease</option>
+                                </select>
+                            </div>
+                            
+                            <div class="col-md-3 mb-3">
+                                <label for="bedrooms" class="form-label">Bedrooms <span class="text-danger">*</span></label>
+                                <input type="number" class="form-control" id="bedrooms" name="bedrooms" min="0" value="0" required>
+                            </div>
+                            
+                            <div class="col-md-3 mb-3">
+                                <label for="bathrooms" class="form-label">Bathrooms <span class="text-danger">*</span></label>
+                                <input type="number" class="form-control" id="bathrooms" name="bathrooms" min="0" value="0" required>
+                            </div>
+                            
+                            <div class="col-md-3 mb-3">
+                                <label for="balconies" class="form-label">Balconies</label>
+                                <input type="number" class="form-control" id="balconies" name="balconies" min="0" value="0">
+                            </div>
+                            
+                            <div class="col-md-3 mb-3">
+                                <label for="kitchens" class="form-label">Kitchens</label>
+                                <input type="number" class="form-control" id="kitchens" name="kitchens" min="0" value="0">
+                            </div>
+                            
+                            <div class="col-md-3 mb-3">
+                                <label for="halls" class="form-label">Halls</label>
+                                <input type="number" class="form-control" id="halls" name="halls" min="0" value="0">
+                            </div>
+                            
+                            <div class="col-md-3 mb-3">
+                                <label for="area_size" class="form-label">Area Size (sq.ft) <span class="text-danger">*</span></label>
+                                <input type="number" step="0.01" class="form-control" id="area_size" name="area_size" min="0" required>
+                            </div>
+                            
+                            <div class="col-md-3 mb-3">
+                                <label for="floor" class="form-label">Floor</label>
+                                <select class="form-select" id="floor" name="floor">
+                                    <option value="">Select Floor</option>
+                                    <option value="Ground">Ground Floor</option>
+                                    <option value="1st">1st Floor</option>
+                                    <option value="2nd">2nd Floor</option>
+                                    <option value="3rd">3rd Floor</option>
+                                    <option value="4th">4th Floor</option>
+                                    <option value="5th">5th Floor</option>
+                                    <option value="6th">6th Floor</option>
+                                    <option value="7th">7th Floor</option>
+                                    <option value="8th">8th Floor</option>
+                                    <option value="9th">9th Floor</option>
+                                    <option value="10th">10th Floor</option>
+                                    <option value="11th+">11th+ Floor</option>
+                                </select>
+                            </div>
+                            
+                            <div class="col-md-3 mb-3">
+                                <label for="total_floors" class="form-label">Total Floors</label>
+                                <select class="form-select" id="total_floors" name="total_floors">
+                                    <option value="">Select</option>
+                                    {% for i in range(1, 21) %}
+                                    <option value="{{ i }}">{{ i }} Floor{% if i > 1 %}s{% endif %}</option>
+                                    {% endfor %}
+                                    <option value="20+">20+ Floors</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Location Details -->
+                        <h5 class="text-success mb-3">Location Details</h5>
+                        <div class="row mb-4">
+                            <div class="col-md-6 mb-3">
+                                <label for="location" class="form-label">Address/Street <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="location" name="location" required 
+                                       placeholder="Street address">
+                            </div>
+                            
+                            <div class="col-md-3 mb-3">
+                                <label for="city" class="form-label">City <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="city" name="city" required 
+                                       placeholder="e.g., New York">
+                            </div>
+                            
+                            <div class="col-md-3 mb-3">
+                                <label for="state" class="form-label">State <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="state" name="state" required 
+                                       placeholder="e.g., NY">
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <label for="price" class="form-label">Price ($) <span class="text-danger">*</span></label>
+                                <input type="number" step="0.01" class="form-control" id="price" name="price" min="0" required 
+                                       placeholder="e.g., 500000">
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <label for="status" class="form-label">Status <span class="text-danger">*</span></label>
+                                <select class="form-select" id="status" name="status" required>
+                                    <option value="available">Available</option>
+                                    <option value="sold">Sold Out</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="under_construction">Under Construction</option>
+                                </select>
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <div class="form-check mt-4">
+                                    <input class="form-check-input" type="checkbox" id="is_featured" name="is_featured" value="true">
+                                    <label class="form-check-label" for="is_featured">
+                                        <i class="fas fa-star text-warning"></i> Mark as Featured Property
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Features -->
+                        <h5 class="text-success mb-3">Features & Amenities</h5>
+                        <div class="row mb-4">
+                            <div class="col-md-12 mb-3">
+                                <label for="features" class="form-label">Features (One per line)</label>
+                                <textarea class="form-control" id="features" name="features" rows="4" 
+                                          placeholder="e.g., Swimming Pool&#10;Gymnasium&#10;Parking&#10;Security System&#10;Central AC"></textarea>
+                                <div class="form-text">Enter each feature on a new line</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Images -->
+                        <h5 class="text-success mb-3">Property Images</h5>
+                        <div class="row mb-4">
+                            <div class="col-md-6 mb-3">
+                                <label for="main_image" class="form-label">Main Image <span class="text-danger">*</span></label>
+                                <input type="file" class="form-control" id="main_image" name="main_image" accept="image/*" required>
+                                <div class="form-text">Recommended size: 1200x800 pixels</div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="image1" class="form-label">Additional Image 1</label>
+                                <input type="file" class="form-control" id="image1" name="image1" accept="image/*">
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="image2" class="form-label">Additional Image 2</label>
+                                <input type="file" class="form-control" id="image2" name="image2" accept="image/*">
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="image3" class="form-label">Additional Image 3</label>
+                                <input type="file" class="form-control" id="image3" name="image3" accept="image/*">
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="image4" class="form-label">Additional Image 4</label>
+                                <input type="file" class="form-control" id="image4" name="image4" accept="image/*">
+                            </div>
+                        </div>
+                        
+                        <hr class="my-4">
+                        
+                        <!-- Form Actions -->
+                        <div class="row">
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-success btn-lg px-5">
+                                    <i class="fas fa-plus-circle me-2"></i>Add Property
+                                </button>
+                                <a href="{{ url_for('my_properties') }}" class="btn btn-outline-secondary btn-lg px-5 ms-2">
+                                    <i class="fas fa-times me-2"></i>Cancel
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Preview Modal -->
+<div class="modal fade" id="previewModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Preview Property</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="previewContent">
+                <!-- Preview will be loaded here -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Image preview before upload
+document.getElementById('main_image').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            // You can show preview here if needed
+            console.log('Image selected:', file.name);
+        }
+        reader.readAsDataURL(file);
+    }
+});
+
+// Form validation
+document.getElementById('propertyForm').addEventListener('submit', function(e) {
+    const price = document.getElementById('price').value;
+    const area = document.getElementById('area_size').value;
+    
+    if (price <= 0) {
+        e.preventDefault();
+        alert('Please enter a valid price');
+    }
+    
+    if (area <= 0) {
+        e.preventDefault();
+        alert('Please enter a valid area size');
+    }
+});
+
+// Preview function
+function previewProperty() {
+    const title = document.getElementById('title').value;
+    const price = document.getElementById('price').value;
+    const location = document.getElementById('location').value;
+    const city = document.getElementById('city').value;
+    
+    let preview = `
+        <h3>${title || 'Property Title'}</h3>
+        <p><strong>Price:</strong> $${price || '0'}</p>
+        <p><strong>Location:</strong> ${location || ''}, ${city || ''}</p>
+    `;
+    
+    document.getElementById('previewContent').innerHTML = preview;
+}
+</script>
+{% endblock %}

@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}Search Results - LuxeEstates{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center" data-aos="fade-up">
+                <h1 class="display-4 fw-bold">Search Results</h1>
+                <p class="lead">
+                    {% if query %}
+                    Showing matches for "{{ query }}"
+                    {% else %}
+                    Enter a search term to find properties
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+
+        <div class="row mt-4" data-aos="fade-up">
+            <div class="col-lg-8 mx-auto">
+                <form action="{{ url_for('search') }}" method="GET" class="input-group input-group-lg">
+                    <input type="text" name="q" class="form-control" value="{{ query }}" placeholder="Search by title, city, location, or description">
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        {% if properties %}
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2 class="h4 mb-0">{{ properties|length }} propert{{ 'y' if properties|length == 1 else 'ies' }} found</h2>
+            </div>
+        </div>
+
+        <div class="row">
+            {% for property in properties %}
+            <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="{{ loop.index * 50 }}">
+                <div class="property-card">
+                    <div class="property-image">
+                        <img src="{{ url_for('static', filename='uploads/properties/' + (property.main_image or 'default.jpg')) }}"
+                             alt="{{ property.title }}">
+                        <span class="property-badge">{{ property.property_type|upper }}</span>
+                        <span class="property-type {% if property.sale_type == 'sale' %}bg-success{% else %}bg-info{% endif %}">
+                            {{ property.sale_type|upper }}
+                        </span>
+                    </div>
+                    <div class="property-content">
+                        <h3 class="property-title">{{ property.title[:40] }}{% if property.title|length > 40 %}...{% endif %}</h3>
+                        <p class="property-location">
+                            <i class="fas fa-map-marker-alt"></i> {{ property.location }}, {{ property.city }}
+                        </p>
+                        <div class="property-features">
+                            <div class="property-feature">
+                                <i class="fas fa-bed"></i>
+                                <span>{{ property.bedrooms }} Beds</span>
+                            </div>
+                            <div class="property-feature">
+                                <i class="fas fa-bath"></i>
+                                <span>{{ property.bathrooms }} Baths</span>
+                            </div>
+                            <div class="property-feature">
+                                <i class="fas fa-vector-square"></i>
+                                <span>{{ property.area_size }} sqft</span>
+                            </div>
+                        </div>
+                        <div class="property-price">
+                            ${{ "{:,.0f}".format(property.price) }}
+                            {% if property.sale_type == 'rent' %}
+                            <small>/month</small>
+                            {% endif %}
+                        </div>
+                        <div class="property-footer">
+                            <div class="property-agent">
+                                <img src="https://ui-avatars.com/api/?name={{ property.owner.username }}&background=2ecc71&color=fff&bold=true"
+                                     alt="{{ property.owner.username }}">
+                                <span>{{ property.owner.username }}</span>
+                            </div>
+                            <a href="{{ url_for('property_detail', id=property.id) }}" class="btn btn-custom btn-sm">
+                                View <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-5" data-aos="fade-up">
+            <i class="fas fa-search fa-4x text-muted mb-3"></i>
+            <h3 class="text-muted">No Results Found</h3>
+            <p>Try a different city, location, or property keyword.</p>
+            <a href="{{ url_for('properties') }}" class="btn btn-success">Browse Properties</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+
+{% block title %}Properties - LuxeEstates{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center" data-aos="fade-up">
+                <h1 class="display-4 fw-bold">Our Properties</h1>
+                <p class="lead">Discover your perfect property from our collection</p>
+            </div>
+        </div>
+        
+        <!-- Search/Filter Bar -->
+        <div class="row mt-4" data-aos="fade-up">
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <form action="{{ url_for('properties') }}" method="GET" class="row g-3">
+                            <div class="col-md-3">
+                                <select name="type" class="form-select">
+                                    <option value="">All Types</option>
+                                    <option value="apartment" {% if request.args.get('type') == 'apartment' %}selected{% endif %}>Apartment</option>
+                                    <option value="house" {% if request.args.get('type') == 'house' %}selected{% endif %}>House</option>
+                                    <option value="villa" {% if request.args.get('type') == 'villa' %}selected{% endif %}>Villa</option>
+                                    <option value="office" {% if request.args.get('type') == 'office' %}selected{% endif %}>Office</option>
+                                    <option value="flat" {% if request.args.get('type') == 'flat' %}selected{% endif %}>Flat</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <select name="sale_type" class="form-select">
+                                    <option value="">All Purposes</option>
+                                    <option value="sale" {% if request.args.get('sale_type') == 'sale' %}selected{% endif %}>For Sale</option>
+                                    <option value="rent" {% if request.args.get('sale_type') == 'rent' %}selected{% endif %}>For Rent</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <input type="text" name="city" class="form-control" placeholder="Enter city..." value="{{ request.args.get('city', '') }}">
+                            </div>
+                            <div class="col-md-2">
+                                <button type="submit" class="btn btn-success w-100">
+                                    <i class="fas fa-search"></i> Filter
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Properties Grid -->
+<section class="py-5">
+    <div class="container">
+        {% if properties %}
+        <div class="row">
+            {% for property in properties %}
+            <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="{{ loop.index * 50 }}">
+                <div class="property-card">
+                    <div class="property-image">
+                        <img src="{{ url_for('static', filename='uploads/properties/' + (property.main_image or 'default.jpg')) }}" 
+                             alt="{{ property.title }}">
+                        <span class="property-badge">{{ property.property_type|upper }}</span>
+                        <span class="property-type {% if property.sale_type == 'sale' %}bg-success{% else %}bg-info{% endif %}">
+                            {{ property.sale_type|upper }}
+                        </span>
+                        {% if property.is_featured %}
+                        <span class="property-badge" style="left: auto; right: 20px; background: #f39c12;">
+                            <i class="fas fa-star"></i> FEATURED
+                        </span>
+                        {% endif %}
+                    </div>
+                    <div class="property-content">
+                        <h3 class="property-title">{{ property.title[:40] }}{% if property.title|length > 40 %}...{% endif %}</h3>
+                        <p class="property-location">
+                            <i class="fas fa-map-marker-alt"></i> {{ property.location }}, {{ property.city }}
+                        </p>
+                        <div class="property-features">
+                            <div class="property-feature">
+                                <i class="fas fa-bed"></i>
+                                <span>{{ property.bedrooms }} Beds</span>
+                            </div>
+                            <div class="property-feature">
+                                <i class="fas fa-bath"></i>
+                                <span>{{ property.bathrooms }} Baths</span>
+                            </div>
+                            <div class="property-feature">
+                                <i class="fas fa-vector-square"></i>
+                                <span>{{ property.area_size }} sqft</span>
+                            </div>
+                        </div>
+                        <div class="property-price">
+                            ${{ "{:,.0f}".format(property.price) }}
+                            {% if property.sale_type == 'rent' %}
+                                <small>/month</small>
+                            {% endif %}
+                        </div>
+                        <div class="property-footer">
+                            <div class="property-agent">
+                                <img src="https://ui-avatars.com/api/?name={{ property.owner.username }}&background=2ecc71&color=fff&bold=true" 
+                                     alt="{{ property.owner.username }}">
+                                <span>{{ property.owner.username }}</span>
+                            </div>
+                            <a href="{{ url_for('property_detail', id=property.id) }}" class="btn btn-custom btn-sm">
+                                View <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Pagination -->
+        {% if pagination and pagination.pages > 1 %}
+        <nav aria-label="Page navigation" class="mt-4" data-aos="fade-up">
+            <ul class="pagination justify-content-center">
+                {% if pagination.has_prev %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('properties', page=pagination.prev_num, type=request.args.get('type'), sale_type=request.args.get('sale_type'), city=request.args.get('city')) }}">
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </a>
+                </li>
+                {% else %}
+                <li class="page-item disabled">
+                    <span class="page-link"><i class="fas fa-chevron-left"></i> Previous</span>
+                </li>
+                {% endif %}
+                
+                {% for page_num in pagination.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+                    {% if page_num %}
+                        {% if page_num == pagination.page %}
+                        <li class="page-item active">
+                            <span class="page-link">{{ page_num }}</span>
+                        </li>
+                        {% else %}
+                        <li class="page-item">
+                            <a class="page-link" href="{{ url_for('properties', page=page_num, type=request.args.get('type'), sale_type=request.args.get('sale_type'), city=request.args.get('city')) }}">{{ page_num }}</a>
+                        </li>
+                        {% endif %}
+                    {% else %}
+                        <li class="page-item disabled"><span class="page-link">...</span></li>
+                    {% endif %}
+                {% endfor %}
+                
+                {% if pagination.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('properties', page=pagination.next_num, type=request.args.get('type'), sale_type=request.args.get('sale_type'), city=request.args.get('city')) }}">
+                        Next <i class="fas fa-chevron-right"></i>
+                    </a>
+                </li>
+                {% else %}
+                <li class="page-item disabled">
+                    <span class="page-link">Next <i class="fas fa-chevron-right"></i></span>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+        
+        {% else %}
+        <div class="text-center py-5" data-aos="fade-up">
+            <i class="fas fa-building fa-4x text-muted mb-3"></i>
+            <h3 class="text-muted">No Properties Found</h3>
+            <p>Try adjusting your filters or check back later for new listings.</p>
+            <a href="{{ url_for('properties') }}" class="btn btn-success">Clear Filters</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,157 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Property{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow">
+                <div class="card-header bg-warning">
+                    <h4 class="mb-0">Edit Property</h4>
+                </div>
+                <div class="card-body">
+                    <form method="POST" enctype="multipart/form-data">
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                <label for="title" class="form-label">Property Title</label>
+                                <input type="text" class="form-control" id="title" name="title" 
+                                       value="{{ property.title }}" required>
+                            </div>
+                            
+                            <div class="col-md-12 mb-3">
+                                <label for="description" class="form-label">Description</label>
+                                <textarea class="form-control" id="description" name="description" rows="4" required>{{ property.description }}</textarea>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="property_type" class="form-label">Property Type</label>
+                                <select class="form-select" id="property_type" name="property_type" required>
+                                    <option value="">Select Type</option>
+                                    <option value="apartment" {% if property.property_type == 'apartment' %}selected{% endif %}>Apartment</option>
+                                    <option value="flat" {% if property.property_type == 'flat' %}selected{% endif %}>Flat</option>
+                                    <option value="house" {% if property.property_type == 'house' %}selected{% endif %}>House</option>
+                                    <option value="villa" {% if property.property_type == 'villa' %}selected{% endif %}>Villa</option>
+                                    <option value="office" {% if property.property_type == 'office' %}selected{% endif %}>Office</option>
+                                    <option value="building" {% if property.property_type == 'building' %}selected{% endif %}>Building</option>
+                                </select>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="bhk" class="form-label">BHK</label>
+                                <select class="form-select" id="bhk" name="bhk" required>
+                                    <option value="">Select BHK</option>
+                                    <option value="1 BHK" {% if property.bhk == '1 BHK' %}selected{% endif %}>1 BHK</option>
+                                    <option value="2 BHK" {% if property.bhk == '2 BHK' %}selected{% endif %}>2 BHK</option>
+                                    <option value="3 BHK" {% if property.bhk == '3 BHK' %}selected{% endif %}>3 BHK</option>
+                                    <option value="4 BHK" {% if property.bhk == '4 BHK' %}selected{% endif %}>4 BHK</option>
+                                    <option value="5 BHK" {% if property.bhk == '5 BHK' %}selected{% endif %}>5 BHK</option>
+                                    <option value="2,3 BHK" {% if property.bhk == '2,3 BHK' %}selected{% endif %}>2,3 BHK</option>
+                                    <option value="3,4 BHK" {% if property.bhk == '3,4 BHK' %}selected{% endif %}>3,4 BHK</option>
+                                </select>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="sale_type" class="form-label">Sale Type</label>
+                                <select class="form-select" id="sale_type" name="sale_type" required>
+                                    <option value="">Select</option>
+                                    <option value="sale" {% if property.sale_type == 'sale' %}selected{% endif %}>For Sale</option>
+                                    <option value="rent" {% if property.sale_type == 'rent' %}selected{% endif %}>For Rent</option>
+                                </select>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="price" class="form-label">Price ($)</label>
+                                <input type="number" class="form-control" id="price" name="price" 
+                                       step="0.01" value="{{ property.price }}" required>
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <label for="bedrooms" class="form-label">Bedrooms</label>
+                                <input type="number" class="form-control" id="bedrooms" name="bedrooms" 
+                                       min="0" value="{{ property.bedrooms }}" required>
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <label for="bathrooms" class="form-label">Bathrooms</label>
+                                <input type="number" class="form-control" id="bathrooms" name="bathrooms" 
+                                       min="0" value="{{ property.bathrooms }}" required>
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <label for="balconies" class="form-label">Balconies</label>
+                                <input type="number" class="form-control" id="balconies" name="balconies" 
+                                       min="0" value="{{ property.balconies }}" required>
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <label for="area_size" class="form-label">Area Size (sq ft)</label>
+                                <input type="number" class="form-control" id="area_size" name="area_size" 
+                                       step="0.01" value="{{ property.area_size }}" required>
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <label for="location" class="form-label">Address/Location</label>
+                                <input type="text" class="form-control" id="location" name="location" 
+                                       value="{{ property.location }}" required>
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <label for="city" class="form-label">City</label>
+                                <input type="text" class="form-control" id="city" name="city" 
+                                       value="{{ property.city }}" required>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="state" class="form-label">State</label>
+                                <input type="text" class="form-control" id="state" name="state" 
+                                       value="{{ property.state }}" required>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="status" class="form-label">Status</label>
+                                <select class="form-select" id="status" name="status" required>
+                                    <option value="available" {% if property.status == 'available' %}selected{% endif %}>Available</option>
+                                    <option value="sold" {% if property.status == 'sold' %}selected{% endif %}>Sold Out</option>
+                                </select>
+                            </div>
+                            
+                            <div class="col-md-12 mb-3">
+                                <label for="features" class="form-label">Features</label>
+                                <textarea class="form-control" id="features" name="features" rows="3">{{ property.features }}</textarea>
+                            </div>
+                            
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label">Current Main Image</label><br>
+                                <img src="{{ url_for('static', filename='uploads/properties/' + (property.main_image or 'default.jpg')) }}" 
+                                     style="width: 200px; height: 150px; object-fit: cover;" alt="Current image">
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="main_image" class="form-label">Change Main Image (optional)</label>
+                                <input type="file" class="form-control" id="main_image" name="main_image" accept="image/*">
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <div class="form-check mt-4">
+                                    <input class="form-check-input" type="checkbox" id="is_featured" name="is_featured" 
+                                           {% if property.is_featured %}checked{% endif %}>
+                                    <label class="form-check-label" for="is_featured">
+                                        Mark as Featured Property
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-12">
+                                <hr>
+                                <button type="submit" class="btn btn-warning">Update Property</button>
+                                <a href="{{ url_for('my_properties') }}" class="btn btn-secondary">Cancel</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
